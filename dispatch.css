@@ -1,0 +1,142 @@
+/* 车厢、登记簿与寄存柜共用同一张工作台。底部交给全局行动条。 */
+.ds-page{color:#fff1d9;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+.ds-page button,.ds-line button{touch-action:manipulation}
+.ds-page button:focus-visible,.ds-line button:focus-visible{outline:3px solid #ffce7a;outline-offset:2px}
+.ds-heading,.ds-line,.ds-subhead,.ds-strip,.ds-who{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.ds-heading h2{font:700 clamp(26px,7vw,34px)/1.28 var(--serif);letter-spacing:.045em;margin:4px 0 0;color:#fff0cc}
+.ds-meta{font:600 12px/1.5 var(--mono);letter-spacing:.11em;color:#f3c182}
+.ds-lead,.ds-note p,.ds-foot,.ds-who p,.ds-change p,.ds-prompt{margin:0;line-height:1.64}
+.ds-lead{font-size:15px;color:#deddea}
+.ds-lead b,.ds-link,.ds-share{color:#ffd596}
+.ds-ico{width:18px;height:18px;flex:none;vertical-align:middle}
+.ds-art{width:46px;display:block;flex:none}
+.ds-art svg{display:block;width:100%;height:auto}
+.ds-btn,.ds-link,.ds-share{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:44px;padding:5px 2px;border:none;background:none;font-size:14px;font-weight:600;line-height:1.3}
+.ds-btn{border:1px solid #e5c39663;border-radius:11px;padding:6px 13px;color:#ffddaa;background:linear-gradient(#383550,#1b1c33);box-shadow:inset 0 1px #fff1cf16}
+.ds-btn[aria-pressed="true"]{background:#f6c47f;color:#362539}
+.ds-subhead{margin-top:3px;align-items:baseline}
+.ds-subhead h3{font:700 19px/1.45 var(--serif);letter-spacing:.03em;margin:0}
+.ds-subhead>span,.ds-small,.ds-foot,.ds-who p{font-size:13px;color:#c7c6dc}
+.ds-strip{gap:0;border:1px solid #d3c4ec35;border-radius:10px;overflow:hidden;background:#111531}
+.ds-strip>span{padding:10px 9px;flex:1;display:flex;align-items:center;justify-content:space-between;color:#c2c2d9;font-size:13px;min-width:0}
+.ds-strip>span+span{border-left:1px solid #d3c4ec35}
+.ds-strip b{font:600 12px var(--mono);white-space:nowrap}
+.ds-strip .ds-self{background:#ffd08f12;color:#ffda99}
+
+/* 相机画面与物件原位照片 */
+.ds-scene{aspect-ratio:1672/941;position:relative;overflow:hidden;border-radius:13px;background:#18152d;box-shadow:0 10px 26px #05061e47}
+.ds-scene img{width:100%;height:100%;display:block;user-select:none;object-fit:fill}
+.ds-viewfinder{position:absolute;inset:10px;pointer-events:none;opacity:.86;--tic:linear-gradient(#ffeac5,#ffeac5);
+ background:var(--tic) left top,var(--tic) left top,var(--tic) right top,var(--tic) right top,var(--tic) left bottom,var(--tic) left bottom,var(--tic) right bottom,var(--tic) right bottom;
+ background-size:15px 2px,2px 15px,15px 2px,2px 15px,15px 2px,2px 15px,15px 2px,2px 15px;background-repeat:no-repeat}
+.ds-scene .ds-spot{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;background:none;border:0;padding:0;border-radius:48%;display:grid;place-items:center}
+.ds-scene .ds-spot:disabled{opacity:1}
+.ds-scene .ds-spot.lit,.ds-scene .ds-spot:focus-visible{outline:2px dashed #ffe39c;box-shadow:0 0 14px #ffb363aa,inset 0 0 20px #ffc15c66}
+.ds-scene .ds-spot.found{background:#130f2b4a}
+.ds-spot.found .ds-ico{color:#ffe7a9;width:27px;height:27px;background:#912f24;border:2px solid #ffdfa3;box-shadow:0 1px 12px #080517b3;border-radius:50%;padding:2px;stroke-width:2.4}
+.ds-album,.ds-cards{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-album .ds-print{display:flex;align-items:center;min-height:68px;justify-content:center;gap:6px;padding:6px;font-size:14px;color:#bcbcd4;border:1px dashed #b5abcb65;background:#1417329c;border-radius:8px;letter-spacing:0}
+.ds-print:disabled{opacity:1}
+.ds-album .ds-print.shot{background:linear-gradient(120deg,#ffe8bd,#f3c88d);border:1px solid #f4d9a4;color:#422836;font-weight:700;box-shadow:0 3px 7px #09091c40}
+.ds-print .ds-art{width:clamp(30px,9vw,46px)}
+.ds-print small,.ds-call small{display:block;font-size:12px;font-weight:400;line-height:1.5}
+.ds-print small{color:#745048}
+.ds-print b{font:700 17px var(--mono);color:#a13227;padding-left:5px;border-left:1px dashed #a6463670}
+.ds-detail{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px}
+.ds-detail .ds-art{width:110px}
+.ds-tag{background:#ffe6b4;color:#6d3529;box-shadow:0 4px 12px #130e2488;font:700 30px var(--mono);transform:rotate(-6deg);letter-spacing:.08em;padding:8px 16px;border-radius:5px}
+.ds-tag::before{content:"";display:inline-block;width:8px;height:8px;margin-right:13px;background:#352238;border-radius:50%;vertical-align:middle}
+.ds-thread{border-left:3px solid #e56955;padding:0 0 0 12px;color:#ffd599;font-size:15px}
+
+/* 双联登记纸，左列车站，双端各持一列。 */
+.ds-ledger{border-radius:7px;box-shadow:0 8px 20px #0a081f55,inset 0 0 0 1px #fff7de;color:#422738;background:linear-gradient(112deg,#fff0cc,#f9deb0 60%,#f7d699);padding:5px 9px 6px}
+.ds-row{display:grid;grid-template-columns:1fr .94fr 1.24fr;gap:6px;align-items:center;padding:5px 0}
+.ds-row+.ds-row{border-top:1px dashed #a2594163}
+.ds-band{font-size:12px;font-weight:700;text-align:center;color:#854332;padding:4px 0;line-height:1.6}
+.ds-stop{display:flex;align-items:center;gap:5px;white-space:nowrap;font:700 clamp(14px,3.8vw,17px)/1.5 var(--serif);letter-spacing:0}
+.ds-stop i{font:700 12px/1 var(--mono);display:grid;place-items:center;flex:none;background:#a33827;color:#fff4d2;border-radius:50%;width:20px;height:20px}
+.ds-ledger .ds-cell{display:flex;align-items:center;justify-content:center;border-radius:6px;padding:3px;min-height:45px;border:1px dashed #9555388c;background:#aa69451a;color:#8c4e31;font-size:15px;font-weight:700;letter-spacing:0}
+.ds-ledger .ds-other{color:#4d3845;background:#9a785015;border-color:transparent}
+.ds-ledger .ds-cell.ink{background:#ffefce;color:#512f26;border:1px solid #b57656}
+.ds-ledger .ds-cell.selected,.ds-ledger .ds-cell:focus-visible{outline:2px solid #aa3125;outline-offset:-2px;background:#fff2d5}
+.ds-scribble{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 6px;font:500 13px/1.3 var(--serif);color:#645269}
+.ds-scribble>span{white-space:nowrap;border-bottom:1px dashed #806776}
+.ds-tools{margin:-5px 0 0}
+.ds-picker{margin-top:-4px;border:1px solid #f4be7570;border-radius:12px;background:#262543;padding:1px 10px 0}
+.ds-picker strong{font-size:15px}
+.ds-picker .ds-link[aria-pressed="true"]{color:#fff3ba;text-decoration:underline;text-underline-offset:5px}
+.ds-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ds-picker .ds-card{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;min-height:59px;padding:6px 0;font-size:14px;line-height:1.35;color:#fff1d8;background:#13172f;border:1px solid #82738478;border-radius:7px;letter-spacing:0}
+.ds-card small{display:block;color:#c8c7e2;font-size:11px}
+.ds-card[aria-pressed="true"]{background:#ffe9bf;color:#3c2b38;border-color:#f9b067}
+.ds-card[aria-pressed="true"] small{color:#962c1a}
+.ds-notes,.ds-list{display:grid;gap:7px}
+.ds-note{display:flex;align-items:baseline;gap:8px;padding:11px;border:1px solid #cbb1a833;border-radius:9px;background:linear-gradient(105deg,#282944ee,#1b1d38f2);font-size:14px;line-height:1.6}
+.ds-note .ds-id{color:#ffcf87;flex:none;font:700 13px var(--mono)}
+.ds-note p{flex:1;color:#f3eada}
+.ds-note.remote .ds-id{color:#b9ccff}
+.ds-note.common{background:#4c3135a3;border-color:#ffc57848}
+.ds-share{align-self:center;font-size:13px;min-width:45px;margin:-7px -2px -7px 0;gap:3px}
+.ds-share .ds-ico{width:15px;height:15px}
+.ds-share[aria-pressed="true"]{color:#cdd9ff}
+.ds-reason{padding-left:20px;margin:0;font-size:15px;line-height:1.7}
+.ds-reason li+li{margin-top:8px}
+
+/* 分机与回电 */
+.ds-who{justify-content:flex-start;gap:14px}
+.ds-who .ds-art{width:72px}
+.ds-who p{margin-top:4px}
+.ds-list .ds-call,.ds-list .ds-route{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:64px;text-align:left;border-radius:10px;padding:8px 14px;background:linear-gradient(130deg,#34304a,#202442);border:1px solid #ffcf8966;color:#ffedcb}
+.ds-call strong{font:700 18px/1.4 var(--serif)}
+.ds-call small{font-size:13px;color:#d5cde4}
+.ds-list .answered,.ds-list button:disabled{background:#151832bd;color:#e8dff2;border-color:#cbc7ed30;opacity:1}
+.ds-call .ds-receiver{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#ffda90;margin-left:auto;white-space:nowrap}
+.ds-call.answered .ds-receiver,.ds-call:disabled .ds-receiver{color:#bfbfd8}
+.ds-change{border-radius:7px;background:linear-gradient(120deg,#ffeac2,#f7d6a3);padding:14px 18px;color:#462434}
+.ds-change>span{color:#8f402c;font:700 12px var(--mono);letter-spacing:.12em}
+.ds-change strong{display:block;font:700 20px/1.6 var(--serif);margin:2px 0}
+.ds-change s{text-decoration-color:#b32b19;text-decoration-thickness:2px;color:#886659}
+.ds-change p{padding-top:5px;border-top:1px dashed #98563177;font-size:14px}
+
+/* 回程报号。数字按钮贴在照片里，左右次序和原吊牌一致。 */
+.ds-lock{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;gap:14px}
+.ds-safe{overflow:hidden;border-radius:9px;box-shadow:0 6px 17px #08082980}
+.ds-code{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.ds-code span{display:grid;place-items:center;height:clamp(40px,12vw,62px);font:700 clamp(20px,6vw,30px) var(--mono);color:#ffc577;border:1px solid #c5c2f040;border-radius:7px;background:#131328;box-shadow:inset 0 3px 12px #09091a}
+.ds-code .next{border-color:#fec984;box-shadow:0 0 10px #f6b94820}
+.ds-prompt{background:#fbb35418;color:#ffda9b;border-left:3px solid #db875c;padding:8px 11px;font-size:15px}
+.ds-list .ds-route{min-height:57px;padding:5px 11px;gap:6px}
+.ds-route .ds-art{width:38px}
+.ds-route .ds-stop{width:36%}
+.ds-route b{font-size:14px}
+.ds-route small{font-size:14px;color:#ffd892;margin-left:auto}
+.ds-route.answered small{color:#c1bdd6}
+.ds-list .ds-route.current{border-color:#ffd189;background:#503542}
+.ds-pair{display:flex;position:absolute;transform:translate(-50%,-50%);overflow:hidden;background:#ffeabf;border:1px solid #ffdd99;border-radius:6px;box-shadow:0 2px 10px #190d26cc}
+.ds-pair .ds-digit{display:grid;place-items:center;width:clamp(36px,11vw,50px);min-height:44px;padding:0;border-radius:0;background:transparent;border:0;color:#602d2b;font:700 clamp(22px,6vw,29px) var(--mono);letter-spacing:0}
+.ds-pair .ds-digit+.ds-digit{border-left:1px dashed #ae5949}
+.ds-pair .ds-digit:disabled{opacity:1;color:#634950;background:#ddc2a7}
+.ds-pair .ds-digit.used{background:#9c3422;color:#fff0c3}
+.ds-pair .ds-digit:focus-visible{outline-color:#532040;outline-offset:-4px}
+@media(max-width:370px){
+ .ds-page{gap:10px}
+ .ds-strip>span{padding:9px 5px;font-size:12px}
+ .ds-strip b,.ds-subhead>span,.ds-picker .ds-small{font-size:11px}
+ .ds-album .ds-print{gap:3px;font-size:13px;min-height:59px;padding:4px}
+ .ds-print b{font-size:15px;padding-left:3px}
+ .ds-art{width:38px}
+ .ds-ledger{padding:4px 6px}
+ .ds-row{gap:4px}
+ .ds-stop{font-size:13px;gap:3px}
+ .ds-stop i{width:17px;height:17px}
+ .ds-picker .ds-card{font-size:13px}
+ .ds-list .ds-call,.ds-list .ds-route{padding:7px;gap:6px}
+ .ds-note{padding:9px}
+ .ds-link,.ds-btn{font-size:13px}
+ .ds-lock{gap:10px}
+ .ds-page-lock .ds-scene{aspect-ratio:1.64}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ds-spot.found .ds-ico,.ds-change{animation:ds-press .26s ease-out}
+ @keyframes ds-press{from{opacity:.25;transform:scale(1.06) rotate(-2deg)}to{opacity:1;transform:none}}
+}

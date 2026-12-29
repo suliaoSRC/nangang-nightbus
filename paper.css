@@ -1,0 +1,115 @@
+/* 两张轮值表、四联折页与点心纸 */
+.np-root{
+ --np-ink:#30223a;--np-red:#a43528;--np-cream:#ffedcd;--np-gold:#ffda92;--np-dim:#c2bfd6;
+ display:grid;gap:12px;min-width:0;color:#f8eedc;line-height:1.58;
+}
+.np-root *{box-sizing:border-box}
+.np-root p,.np-root h2{margin:0}
+.np-root .np-title>span{display:block;font-size:12px;letter-spacing:.21em;color:var(--np-gold);font-weight:700;margin-bottom:5px}
+.np-root .np-title h2{font-family:var(--serif,serif);font-size:clamp(24px,6.4vw,32px);letter-spacing:.04em;line-height:1.32;color:#fff4df}
+.np-root .np-button{
+ appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:46px;min-width:0;
+ font:inherit;font-size:15px;line-height:1.35;font-weight:650;color:#f8efde;border-radius:9px;border:1px solid #615a72;
+ background:#252643;cursor:pointer;touch-action:manipulation;padding:10px 12px;
+}
+.np-root .np-button:active:not(:disabled){filter:brightness(1.22);transform:translateY(1px)}
+.np-root .np-button:focus-visible{outline:3px solid #ffb667;outline-offset:3px}
+.np-root .np-button:disabled{cursor:default;opacity:.49}
+.np-root .np-link{background:none;color:var(--np-gold);border:0;min-height:40px;padding:5px 1px;white-space:nowrap;font-size:14px;flex:none}
+.np-root .np-link svg{width:17px;height:17px}
+.np-root .np-button.np-clamp,.np-root .np-button.np-selected{background:linear-gradient(130deg,#ffe0a8,#edba74);border-color:#ffdc90;color:#281c33;opacity:1;box-shadow:0 2px 12px #0103182b}
+.np-root .np-button.np-clamp{min-height:49px}
+.np-root .np-note,.np-root .np-receipt,.np-root .np-cell{
+ color:var(--np-ink);background:repeating-linear-gradient(97deg,#ba773406 0 1px,transparent 1px 4px),linear-gradient(125deg,#fff5da,#f4dbb4);
+ box-shadow:inset 0 1px 0 #fff9e5,0 8px 16px #07062128;
+}
+.np-root .np-note{position:relative;padding:11px 15px 12px 19px;border-radius:4px 12px 4px 4px;overflow:hidden}
+.np-root .np-note:before{content:"";position:absolute;top:0;left:7px;height:100%;border-left:1px solid #b6624785}
+.np-root .np-note:after{content:"";position:absolute;right:0;top:0;border:8px solid transparent;border-top-color:#8f6849;border-right-color:#b5865a;opacity:.62}
+.np-root .np-note b{font-size:12px;color:var(--np-red);display:block;letter-spacing:.1em;margin-bottom:3px}
+.np-root .np-note p{color:var(--np-ink);font-size:15px;line-height:1.56}
+.np-root .np-copy{font-size:14px;color:#d6d2e3;line-height:1.62}
+.np-root .np-meta,.np-root .np-stephead,.np-root .np-signrow,.np-root .np-status{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;overflow-wrap:anywhere;
+}
+.np-root .np-stephead{margin:-4px 0 -6px;font-size:16px}
+.np-root .np-stephead strong{color:var(--np-gold);line-height:1.4;font-weight:700}
+.np-root .np-meta{font-size:13px;color:var(--np-dim);font-variant-numeric:tabular-nums}
+.np-root .np-meta b{font-size:15px;color:#fceac8}
+.np-root .np-status{font-size:14px;color:var(--np-gold);flex-wrap:wrap}
+.np-root .np-bends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.np-root .np-bends>:only-child{grid-column:1/-1}
+
+/* 表盘的灯只表示共用空档，真正的提议按钮在表盘下方。 */
+.np-root .np-clock{position:relative;width:min(100%,330px);margin-inline:auto;filter:drop-shadow(0 10px 14px #05071c6e)}
+.np-root .np-clock>svg{width:100%;height:auto;display:block;overflow:visible}
+.np-root .np-button.np-hit{position:absolute;width:13%;height:26%;background:none;border:0;border-radius:50%;min-height:0;min-width:0;padding:0}
+.np-root .np-button.np-hit:active:not(:disabled){background:#ffe7a421}
+.np-root .np-knob{margin-top:9px;display:grid;align-items:center;grid-template-columns:minmax(52px,1fr) minmax(118px,1.6fr) minmax(52px,1fr);gap:6px}
+.np-root .np-display{font-family:var(--mono,monospace);font-size:20px;text-align:center;white-space:nowrap;grid-column:2;grid-row:1;font-weight:700}
+.np-root .np-step{font-family:system-ui,sans-serif;font-size:32px;font-weight:400;border-color:#856c56;background:linear-gradient(180deg,#39344d,#232340);min-height:46px;color:#ffe1a2;padding:0 10px 4px;line-height:1}
+.np-root .np-step:first-of-type{grid-column:1;grid-row:1}
+.np-root .np-step:last-of-type{grid-column:3;grid-row:1}
+.np-root .np-tone0{color:var(--np-gold)}
+.np-root .np-tone1{color:#aecaff}
+.np-root .np-choice{display:grid;gap:7px;border-top:1px solid #6e5c69;padding-top:10px}
+.np-root .np-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.np-root .np-time{font-family:var(--mono,monospace);font-size:15px;padding:6px 2px;letter-spacing:0}
+.np-root .np-time.np-selected{border:1px solid #fff4de}
+@media (max-height:760px){.np-root .np-clock{width:min(100%,290px)}}
+
+/* 纸张与堆叠。展示顺序自顶向底，夹读顺序自底向顶。 */
+.np-root .np-sheet{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));width:min(100%,338px);margin-inline:auto;aspect-ratio:1.17;gap:2px;background:#302942;border:2px solid #736077;border-radius:6px;box-shadow:0 12px 26px #0405174d;isolation:isolate}
+.np-root .np-f0{background:#d4ac7c;border-color:#d3ad80}
+.np-root .np-f0:before,.np-root .np-f0:after{content:"";position:absolute;z-index:1;pointer-events:none}
+.np-root .np-f0:before{left:50%;height:100%;border-left:1px dashed #995239}
+.np-root .np-f0:after{top:50%;width:100%;border-top:1px dashed #995239}
+.np-root .np-cell,.np-root .np-gap{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;border-radius:2px;padding:6px;min-width:0;min-height:0}
+.np-root .np-gap{background:#141630;border:1px dashed #5a5268;color:#ab8d78;font-size:23px}
+.np-root .np-cell{box-shadow:inset 0 0 0 4px #fff5dc,inset 0 0 0 5px #bc956354}
+.np-root .np-cell strong{font-family:var(--serif,serif);font-weight:800;font-size:clamp(15px,4.4vw,19px);line-height:1.38;color:var(--np-ink)}
+.np-root .np-code{font-size:13px;line-height:1.55;font-weight:650;font-variant-numeric:tabular-nums;color:var(--np-red);white-space:nowrap;margin-top:1px}
+.np-root .np-object{display:block;width:clamp(41px,14vw,63px);max-height:54%;aspect-ratio:1}
+.np-root .np-object svg{display:block;width:100%;height:100%}
+.np-root .np-pile{box-shadow:inset 0 0 0 3px #fff6de,inset 0 0 0 4px #b99162,inset 0 -6px 0 #f7e2b5,inset 0 -7px 0 #a5643c;gap:1px}
+.np-root .np-pile span{display:flex;align-items:center;gap:7px}
+.np-root .np-pile i{font:normal 12px/1.25 var(--mono,monospace);color:#a13924;min-width:18px;text-align:center}
+.np-root .np-pile strong{font-size:clamp(14px,4vw,17px)}
+.np-root .np-pile span:last-child{border-top:1px solid #bd9c64;padding-top:2px}
+.np-root .np-moves{margin:-6px 0 -5px}
+.np-root .np-bend{font-size:16px;min-height:47px}
+.np-root .np-bend span{font-size:22px;font-weight:500;color:var(--np-gold);line-height:1}
+.np-root .np-index{display:grid;gap:8px}
+.np-root .np-index>div{display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px dashed #756169}
+.np-root .np-index small{color:var(--np-dim)}
+.np-root .np-index span{font-size:14px;color:var(--np-gold);margin-left:auto}
+.np-root .np-receipt{position:relative;padding:18px clamp(14px,4vw,24px);border-radius:5px;overflow:hidden}
+.np-root .np-signrow{padding-bottom:9px;margin-bottom:3px;border-bottom:3px double #b27655}
+.np-root .np-signrow b{font:800 19px/1.4 var(--serif,serif);letter-spacing:.06em}
+.np-root .np-signrow small{color:#954433;font-size:13px;white-space:nowrap}
+.np-root .np-slot,.np-root .np-slip{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border-bottom:1px dashed #bd915d}
+.np-root .np-slot span:first-child{color:#92402b;font:600 14px var(--mono,monospace)}
+.np-root .np-dotline{flex:1;border-top:1px dotted #ac8656}
+.np-root .np-receipt p{color:#695044;font-size:14px;margin:12px 0 0}
+.np-root .np-seal{
+ display:inline-grid;place-items:center;text-align:center;width:37px;height:37px;flex:none;border-radius:50%;background:#aa3526;color:#ffefd6;
+ font:700 18px/1 var(--serif,serif);border:2px solid #b3402c;box-shadow:inset 0 0 0 1px #efb49c,0 2px 1px #7a38284d;transform:rotate(9deg)
+}
+.np-root .np-slip{justify-content:flex-start;min-height:74px;gap:clamp(12px,4.5vw,26px)}
+.np-root .np-slip small{font-size:13px;letter-spacing:.12em;color:#7d422b}
+.np-root .np-slip strong{flex:1;font:800 clamp(20px,5.7vw,26px)/1.38 var(--serif,serif);letter-spacing:.035em}
+.np-root .np-slip>span:not(.np-seal){color:#8e5138;font:700 17px var(--serif,serif)}
+.np-root .np-letter:before,.np-root .np-letter:after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#13152c}
+.np-root .np-letter:before{left:-9px}
+.np-root .np-letter:after{right:-9px}
+.np-root .np-food{font-size:16px;min-height:50px}
+@media(max-width:365px){
+ .np-root{gap:10px}
+ .np-root .np-sheet{aspect-ratio:1.09}
+ .np-root .np-stephead strong{font-size:14px}
+ .np-root .np-note p,.np-root .np-slot{font-size:14px}
+ .np-root .np-time{font-size:14px}
+ .np-root .np-cell{padding:5px}
+ .np-root .np-signrow b{font-size:17px}
+}
+
