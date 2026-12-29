@@ -153,3 +153,47 @@ details>summary{color:var(--gold);padding:8px 0;cursor:pointer}
 @media(max-width:355px){.barLabel{font-size:13px}.topbar{gap:6px;padding-inline:9px}.snacks{gap:5px}.seatCard{padding:11px}.seatCard span{font-size:12px}#main{padding-inline:12px}.seatCard em{font-size:13px}.hero h1{font-size:42px}.boarding .gold,.homeBtns .soft{font-size:15px}}
 @media(min-width:680px){#main{padding:24px 24px 148px}.mobile{border-inline:1px solid #ffdea410}.lobbyPic{height:172px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}}
+
+.seatTop small{font:700 16px var(--serif);letter-spacing:.08em}
+.quote small{display:block;font:400 13px/1.6 -apple-system,"PingFang SC",sans-serif;color:var(--sub);margin-top:6px}
+.script{min-width:0}
+.script.cue{background:linear-gradient(105deg,#51302e,#302235);border-color:#ecae64}
+.script.played small:first-child,.taDa small{color:var(--gold)}
+.masked{display:block;color:#bdb9d2;font-size:14px;margin-top:4px}
+.taDa{background:linear-gradient(125deg,#582936ab,#261c35);padding:14px 16px;border-radius:12px;border-top:2px solid #efba74}
+.taDa p{margin-top:6px;font:600 17px/1.75 var(--serif)}
+.taDa small{font-weight:700;letter-spacing:.1em}
+@media (prefers-reduced-motion:no-preference){
+ .taDa{animation:revealGag .38s ease-out both}
+ @keyframes revealGag{from{transform:translateY(8px);opacity:.25}to{transform:none;opacity:1}}
+}
+
+.air{display:flex;gap:11px;padding:11px 13px;align-items:center;text-align:left;min-height:48px;border:1px solid #f6c6844a;color:#ffdd9e;background:linear-gradient(105deg,#422834b8,#201c34);border-radius:13px}
+.airDisc{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#ffcf8f;color:#491e22;flex:none}
+.airDisc .icon{width:21px;height:21px}
+.airText{display:grid;flex:1;gap:4px}
+.airTitle{font:650 14px/1.4 -apple-system,"PingFang SC",sans-serif}
+.airTitle i{padding:0 2px;font-style:normal}
+.airCaption{font:400 14px/1.6 -apple-system,"PingFang SC",sans-serif;color:#f4e5df}
+.airWave{display:flex;align-items:center;gap:3px;height:25px;flex:none}
+.airWave i{background:currentColor;border-radius:2px;width:2px;height:7px}
+.airWave i:nth-child(2){height:13px;animation-delay:-.4s}
+.airWave i:nth-child(3){height:21px;animation-delay:-.1s}
+.airWave i:nth-child(4){height:11px;animation-delay:-.3s}
+.air.brief{width:100%;min-height:44px;margin-top:10px;padding:6px 11px}
+.brief .airDisc{width:28px;height:28px}
+@media(max-height:700px){
+ .lobbyPic{min-height:92px;padding:12px}
+ #main:has(.lobbyPic){gap:10px;padding-top:12px}
+ .seatCard{gap:5px;padding:10px}
+ .seatCard strong{font-size:20px}
+ .seatTop .icon{width:24px;height:24px}
+ .seatCard em{padding-top:5px}
+}
+.air[aria-pressed=true]{color:#ffebca;border-color:#ffc16b;background:#653834}
+.air[aria-pressed=true] .airDisc::before{content:"";width:12px;height:12px;border-radius:2px;background:currentColor}
+.air[aria-pressed=true] .airDisc .icon{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .air[aria-pressed=true] .airWave i{animation-name:radioLevel;animation-duration:.5s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+ @keyframes radioLevel{from{transform:scaleY(.4)}to{transform:scaleY(1.18)}}
+}

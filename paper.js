@@ -150,8 +150,8 @@ const Paper=(()=>{
    mine===other?'这一盏后面没有连续空档，只够坐一刻钟。再换个起点。':
    other<0?'等搭档也挑一盏灯。要连续两盏，红线两侧不能连算。':
    '两人提议不同。一起看看哪一盏后面还有整整一刻钟。';
-  return label('伍　／　元旦早班','能一起坐半小时吗？')+
-   '<p class="np-copy">五号柜里有两张班表，夹着一张戏单。旧街茶楼的规矩，一个人只能点半出戏。两张单能凑成一枱，元旦就开锣。车房只借半小时，两个人都得在场。</p>'+
+  return label('伍　／　元旦早班','年会还缺半小时')+
+   '<p class="np-copy">五号柜里，两张班表夹着半张戏单。旧街茶楼征了一年稿，一张点心纸算半出戏。元旦借车房开锣，有没有半小时，两个老友都能下班？</p>'+
    note('只给'+people[r]+'的交班便条',memo(q,r))+
    '<div class="np-dials">'+watchFace(c,lit)+
    '<div class="np-knob">'+[-1,1].map(v=>button('turn',v,v<0?'‹':'›','np-step','aria-label="'+(v<0?'逆':'顺')+'时针转一格"'+(s.ready[r]?' disabled':''))).join('')+
@@ -164,7 +164,7 @@ const Paper=(()=>{
 
  const corner=(q,n)=>q.items[q.fold.items[n]];
  const threadTags=q=>q.fold.thread.map(n=>q.tags[q.fold.items[n]]);
- const wax='<span class="np-seal" aria-label="受邀人尚未揭晓">封</span>';
+ const wax='<span class="np-seal" aria-label="戏份尚未揭晓">封</span>';
  function labels(s,q){
   const list=['虾饺','烧卖','蛋挞','肠粉'];
   q.fold.ids.forEach((id,i)=>{list[id]=treats[i][s.snacks[i]]});
@@ -196,13 +196,13 @@ const Paper=(()=>{
   return '<div class="np-receipt"><div class="np-signrow"><b>黄铜读单夹</b><small>自底向上</small></div>'+
    stack.map((n,i)=>'<div class="np-slot"><span>0'+(i+1)+'</span><b>'+corner(q,n)+'</b><span class="np-dotline"></span>'+
     (i%2?wax:'<strong>'+list[values[i]]+'</strong>')+'</div>').join('')+
-   '<p>一、二层合成上联，三、四层合成下联。左边留夜宵，右边的名字还封着。</p></div>'
+   '<p>一、二层合成上联，三、四层合成下联。左边留夜宵，右边的戏份还封着。</p></div>'
  }
  function foldView(c){
   const {s,q,r}=c,m=s.pMoves,n=m.length,myTurn=n===r,complete=s.pRead;
   const turn=complete?'两道印都对上了':n===2?'两折已齐，谁来验印？':(n?'第二折':'第一折')+' · '+(myTurn?'轮到你了（'+people[r]+'）':'轮到'+people[n]);
   const steps=Array.from(m).map(k=>dirs[k]).join('　›　')||'纸头朝上';
-  const where=complete?'名字还在封里。先记住两份落款。':n===2?'读单夹会核对第一折的红线和最后的底角。':
+  const where=complete?'戏份还在封里。先记住两份落款。':n===2?'读单夹会核对第一折的红线和最后的底角。':
    n===1?'换一条折痕。翻起的一叠会整叠倒过来，压在另一叠上。':
    '横竖各折一次。司机先折，售票员再折，两人的证据不一样。';
   return label('陆　／　红线四联','戏班的四联底稿')+
@@ -219,13 +219,13 @@ const Paper=(()=>{
  function matchView(c){
   const {s,q,r}=c,list=labels(s,q),values=Folds.read(q.fold,s.pMoves);
   const self=s.pPicks[r],other=s.pPicks[1-r],month=r?'九月':'三月';
-  // 不沿用司机甲、售票员乙的称谓，不向页面写入任何受邀人的字段。
-  const entries=[0,2].map(k=>'<div class="np-slip"><small>'+(k?'下':'上')+'联</small><strong>'+list[values[k]]+'</strong><span>请</span>'+wax+'</div>').join('');
+  // 先认领自己的落款，暂不公开对应戏份。
+  const entries=[0,2].map(k=>'<div class="np-slip"><small>'+(k?'下':'上')+'联</small><strong>'+list[values[k]]+'</strong><span>演</span>'+wax+'</div>').join('');
   const choice=[0,1,2,3].sort((a,b)=>list[a].localeCompare(list[b],'zh-CN'));
-  return label('柒　／　旧街茶楼','谁在碟底留了话？')+
-   '<p class="np-copy">茶楼把写信人那晚点的夜宵当作落款。你们各认自己的那一碟，确认后一起拆封。</p>'+
+  return label('柒　／　旧街茶楼','哪一联是你的稿？')+
+   '<p class="np-copy">茶楼用投稿人当晚的夜宵当落款。你们各认自己的那一碟，确认后一起拆封。</p>'+
    '<div class="np-receipt np-letter"><div class="np-signrow"><b>搭枱戏　·　点心纸</b><small>存根 05</small></div>'+entries+
-   '<p>「两位未认单，纸背的话，一句也不许念。」</p></div>'+
+   '<p>「上场之前，谁也不许偷看对方的台词。」</p></div>'+
    '<div class="np-stephead"><strong>你在'+month+'点了什么？</strong>'+link('翻旧单')+'</div>'+
    '<div class="np-bends">'+choice.map(j=>button('claim',j,list[j]+(self===j?' ✓':''),'np-food'+(self===j?' np-selected':''),'aria-pressed="'+(self===j)+'"'+(self>=0||s.ready[r]?' disabled':''))).join('')+'</div>'+
    '<div class="np-status" aria-live="polite"><span>你　'+(self<0?'还没认单':'已认单 ✓')+'</span><span>'+person(s,1-r)+'　'+(other<0?'还没认单':'已认单 ✓')+'</span></div>'
@@ -248,7 +248,7 @@ const Paper=(()=>{
     }).join('')+'</div>'
   }else if(s.page==='match'){
    title=(r?'九月':'三月')+' · '+people[r]+'的存根';
-   body=note('留给自己的记号',(r?'那晚，对面多了一副碗筷。':'那晚，挡风玻璃上有半个透亮的圈。')+'你点了'+treats[r][s.snacks[r]]+'。')
+   body=note('留给自己的记号',(r?'那晚，你替叉烧写下了一句辩词。':'那晚，你把值班猫的糗事写成了一个问题。')+'你点了'+treats[r][s.snacks[r]]+'。')
   }else if(s.page==='clock'){
    title='交班便条';body=note(people[r],memo(q,r))
   }else return;
@@ -269,7 +269,7 @@ const Paper=(()=>{
    '从摊平开始，司机先选「'+dirs[fold.moves[0]]+'」，售票员再选「'+dirs[fold.moves[1]]+'」。两折都好后送进读单夹。'
   ];
   else if(s.page==='match')hints=[
-   '回想你自己的那晚。写在点心纸上的夜宵代表写信人。两个人都认单之前，受邀人的名字会一直封着。',
+   '回想你自己的那晚。写在点心纸上的夜宵代表投稿人。两人认单前，戏份保密。',
    '你的夜宵是'+treats[r][s.snacks[r]]+'。点它认单，然后等搭档也认好，一起确认。'
   ];
   else return '';

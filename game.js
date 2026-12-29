@@ -2,8 +2,8 @@
 // 只有开房手机推进权威状态。所有网络动作与本地动作共用同一套校验。
 const Game=(()=>{
  const pages=['lobby','memory','bus','desk','wall','report','lock','clock','fold','match','letters','stage','date','end'];
- const labels=['夜班签到','两碟夜宵','雨中车厢','值班室','四站登记','雨棚回电','五号柜','半小时','红线四联','认领半单','回音','搭枱','下次见面','纪念票'];
- const venues=['各自窗边，视频见','家里的餐桌','融悦汇见面','我们常去的地方'];
+ const labels=['夜班签到','两碟夜宵','雨中车厢','值班室','四站登记','雨棚回电','五号柜','半小时','红线四联','认领半单','开年戏单','老友搭枱','下次见面','纪念票'];
+ const venues=['线上开饭','街坊茶楼','融悦汇见面','老地方见'];
  const days=['元旦','1 月 2 日','1 月 3 日','下个周末'];
  const bells=['雨','灯','船','猫'];
  const engine=page=>['bus','wall','report','lock'].includes(page)?Dispatch:['clock','fold','match'].includes(page)?Paper:null;
@@ -36,7 +36,7 @@ const Game=(()=>{
   if(k==='seat'&&s.page==='lobby'&&/^[01]$/.test(v[0])){
    const role=+v[0];if(role===s.seats[other])return '搭档先一步坐下了，另一边正等着你。';
    if(r>=0){s.ready[r]=false;s.names[r]=''}
-   s.seats[who]=role;s.names[role]=clean(v.slice(1),8)||roles[role];return true
+   s.seats[who]=role;s.names[role]=clean(v.slice(1),8)||cast[role];return true
   }
   if(r<0)return '请先选身份';
   if(k==='say'){
@@ -71,7 +71,11 @@ const Game=(()=>{
     break;
    case 'stage':
     if(k==='chair'&&!(s.chairs&(1<<r))){s.chairs|=1<<r;return true}
-    if(k==='thank'&&s.chairs===3&&!(s.tea&(1<<r))){s.tea|=1<<r;return true}
+    if(k==='thank'&&s.chairs===3&&!(s.tea&(1<<r))){
+     // 只限制售票员的顺序。旧存档中售票员已先谢茶时，司机仍能补上。
+     if(r===1&&!(s.tea&1))return '先等司机发问，再轮到售票员接戏。';
+     s.tea|=1<<r;return true
+    }
     break;
    case 'date':
     if(!/^\d$/.test(v))return false;

@@ -202,7 +202,7 @@ const Dispatch=(()=>{
   '“每年清柜对戏，最怕念错人。我在两件道具上系了红线。第一折，两根红线头得碰头。”',
   '“帽子里的两颗铃铛是找车房师傅借的。你们一前一后，平时用铃说话，连吵架也没耽误过发车。”',
   '“今晚排到一半，棚顶穿了。师傅借车给我们存一宿。四件道具照戏台的位置摆，千万别挪动啊！”',
-  '“鱼嘴里那枚铜扣，是留给你们读戏单的。最底下垫着第一位下车的人管的那件。错了就请错人喽。”'
+  '“鱼嘴里那枚铜扣，是留给你们读戏单的。最底下垫着第一位下车的人管的那件。折反了，台词可就串了。”'
  ];
  function phone(c,i){
   const {q}=c,k=q.items.indexOf(q.things[i]);
@@ -220,7 +220,7 @@ const Dispatch=(()=>{
    rolestrip(c,s.calls,'已接')+'<div class="ds-subhead"><h3>你的分机</h3><span>'+roles[r]+'　0'+(r+1)+'</span></div>'+
    '<div class="ds-list">'+group(r).map(line).join('')+'</div><div class="ds-subhead"><h3>搭档的分机</h3><span>接听后可重读</span></div>'+
    '<div class="ds-list">'+group(1-r).map(line).join('')+'</div>'+
-   (all?'<div class="ds-change"><span>交接更正　/　南岗站</span><strong><s>失物四件</s>　寄存四件</strong><p>戏棚漏雨，车厢借住一晚。另有两笔未送达的委托，留在五号柜。</p></div>':'')+
+   (all?'<div class="ds-change"><span>交接更正　/　南岗站</span><strong><s>失物四件</s>　寄存四件</strong><p>戏棚漏雨，车厢借住一晚。另有两份旧街茶楼的投稿，锁在五号柜。</p></div>':'')+
    btn('reason','','复盘四站推理','ds-link')
  }
  function lockPhoto(c){

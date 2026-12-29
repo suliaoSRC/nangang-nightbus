@@ -122,7 +122,7 @@ const Session=(()=>{
    if(!data.s||blocked)return;
    if((who||k!=='seat')&&!connected()){notice('搭档暂未连上。两边保持页面打开，进度会接上。');return}
    if(who){
-    if(queue.length>=12)return notice('正在等回音，请稍等。');
+    if(queue.length>=12)return notice('操作正在同步，请稍等。');
     if(queue.length&&['okay','seal','thank','chair'].includes(k))return notice('上一笔正在同步，请稍等。');
     queue.push({k,v:String(v),page:data.s.page});
     if(queue.length===1)next(true);
