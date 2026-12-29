@@ -112,7 +112,7 @@ const Story=(()=>{
    case 'memory':return ['叠好，压在碟底',d.snack>=0&&d.note>=0];
    case 'desk':return [ok?'一起打开记录匣':'敲对自己的两声铃',ok];
    case 'letters':return ['元旦 '+Watch.time(c.q.watch.answer)+'　去看戏',true];
-   case 'stage':return [s.tea===3?'听完这半小时':ok?'等对面叩指':'请在台前回应',s.tea===3];
+   case 'stage':return [s.tea===3?'听完这半小时':s.tea&(1<<r)?'等对面叩指':s.chairs===3?'请叩指谢茶':s.chairs&(1<<r)?'等对面入座':'请转过椅子',ok];
    case 'date':return [ok?'盖印，一起倒数':'等两人点好茶点',ok]
   }
   return ['',false]

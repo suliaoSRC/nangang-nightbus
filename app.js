@@ -141,7 +141,7 @@ function render(moved=-1){
 }
 function finish(c){
  clearInterval(watch);
- const getLeft=()=>Math.max(0,Math.ceil((c.s.finishAt-Date.now()-m.offset)/1000));
+ const getLeft=()=>Math.min(5,Math.max(0,Math.ceil((c.s.finishAt-Date.now()-m.offset)/1000)));
  const tick=()=>{
    const n=getLeft();
    if(!n){

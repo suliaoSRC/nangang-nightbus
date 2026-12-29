@@ -25,7 +25,7 @@ const Game=(()=>{
    case 'memory':return s.snacks[r]>=0&&s.notes[r]>=0;
    case 'desk':return s.wiped[r]&&s.marks[r]===answers(q,r);
    case 'letters':return true;
-   case 'stage':return !!(s.tea&(1<<r));
+   case 'stage':return s.tea===3;
    case 'date':return s.food.every(n=>n>=0);
    default:return false
   }

@@ -16,7 +16,7 @@
 
 ## 部署与数据
 
-静态 HTML、CSS 和 JavaScript。用 GitHub Pages 从 main 分支根目录发布即可，无需构建。也能用其他支持 HTTPS 的静态服务。请勿直接双击 HTML 进行远程联机。
+静态 HTML、CSS 和 JavaScript。用 GitHub Pages 从 main 分支根目录发布即可，成品无需构建。修改 JS 或 CSS 源码后，在根目录运行一次 `node build.cjs` 更新 index.html，再一并提交。也能用其他支持 HTTPS 的静态服务。请勿直接双击 HTML 进行远程联机。
 
 开房的浏览器负责校验操作和推进章节，两端分别保存最近进度。消息用浏览器 Web Crypto 加密，邀请中的随机密钥保存在 URL 片段中。两端通过公共 MQTT WebSocket 中继同步，配置见 link.js。请仅用于小规模体验。公共演示服务无可用性保障，无法连接时可以换网络或自建带 TLS 的 MQTT 服务并更换地址。中继可观察连接、主题与流量特征。分屏隐藏的剧情不具备防作弊功能，拿到邀请的人可能获取游戏数据。请只用昵称，不要传送隐私信息。
 

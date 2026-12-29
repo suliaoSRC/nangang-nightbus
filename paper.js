@@ -151,7 +151,7 @@ const Paper=(()=>{
    other<0?'等搭档也挑一盏灯。要连续两盏，红线两侧不能连算。':
    '两人提议不同。一起看看哪一盏后面还有整整一刻钟。';
   return label('伍　／　元旦早班','能一起坐半小时吗？')+
-   '<p class="np-copy">五号柜里压着两张班表。元旦，戏班借旧车房演一出戏，要你们两个都在场。</p>'+
+   '<p class="np-copy">五号柜里有两张班表，夹着一张戏单。旧街茶楼的规矩，一个人只能点半出戏。两张单能凑成一枱，元旦就开锣。车房只借半小时，两个人都得在场。</p>'+
    note('只给'+people[r]+'的交班便条',memo(q,r))+
    '<div class="np-dials">'+watchFace(c,lit)+
    '<div class="np-knob">'+[-1,1].map(v=>button('turn',v,v<0?'‹':'›','np-step','aria-label="'+(v<0?'逆':'顺')+'时针转一格"'+(s.ready[r]?' disabled':''))).join('')+
